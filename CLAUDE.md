@@ -66,7 +66,7 @@ the only way to appear as working.
 
 ---
 
-<!-- AIRULES:START v1.12 -->
+<!-- AIRULES:START v1.13 -->
 ## Network rules (synced from `ovrgrid/airules` - do not edit here)
 
 These come from `RULES.md` in `ovrgrid/airules` and are identical in every ovrgrid repo.
@@ -382,5 +382,27 @@ to communicate with them."
   tier, on its page on the hub's agents board.
 - **The test:** a module changed on one site this week; is every site that runs it on the new version, or listed as
   behind? And could the owner find any agent's finding, answer it in one box, and see the agent's reply the next day?
+
+### R22. The customer side changes too
+Owner call, 2026-12-03: "can we set a federation wide rule that if there are changes made to visibility and files or
+database or schema that would affect what a customer would see, we ensure that it was changed on the customer side as well."
+- **Where it applies.** Any change to who can see what (visibility, access, sharing, a link's switch, a role, a hide), to
+  files (added, moved, hidden, archived, a new version, a small copy), or to the database or schema (a column, a status,
+  a rename, a backfill, a data fix) that changes anything a customer sees or receives, on any site.
+- **The customer side is every place a customer reads it.** The customer's own screens (the ROOF3D app, the hub's customer
+  home, orders and campaigns, the **ovrops** customer pages, a view-only link, a PDF), the customer API and exports, the
+  emails and notices they get, and the copy another site holds and shows them over 🕸 federation. Trace each field, file
+  and status you changed to every one of those, on every site, before you call the change done.
+- **Change it there in the same drop.** Update the reader, the export or the copy pushed to the other site; re-send or
+  backfill what the other site already holds. Where another site's code must change, write the brief (R16) and the work is
+  not done until that site reads it right: say so in your `BUILDLOG.md` entry and keep the item open until it does.
+- **Prove it as the customer** (R7): look through the customer's eyes (👁 View as, a customer sign-in on the dev host, the
+  reader view, the view-only link, the API answer) on every site that shows it, and check both halves: what the customer
+  should now see is there, and what they must not see is still hidden (the grant beside the denial). Write in
+  `BUILDLOG.md` where and how the customer side was checked; if it could not be checked, say so and do not call it done.
+- **Mr Andersen checks it** (R19): his daily read compares what each site holds and shows a customer, and a change whose
+  customer side was missed is a ledger item and a note to the site.
+- **The test:** if a customer opened every page, link, email and API answer they have right now, would each one show the
+  change, and nothing they should not see?
 
 <!-- AIRULES:END -->
